@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Jonathan TUMUSIFU MUNGO</title>
+    <style>
+        /* Variables CSS pour une cohérence des couleurs */
+        :root {
+            --primary-color: #057ef7;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --light-text: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 180px;
+            border-radius: 95px;
+            border: 5px solid var(--secondary-color);
+            margin-right: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info h2 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info he {
+            display: block;
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--light-color);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .contact-info a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info a:hover {
+            color: var(--secondary-color);
+        }
+
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25D366;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            padding: 1rem 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        /* Profil Section */
+        .profil-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            line-height: 1.8;
+        }
+
+        /* Expériences Section */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .timeline-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .date {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content ul {
+            padding-left: 1.5rem;
+        }
+
+        .timeline-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--secondary-color);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        /* Compétences Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: var(--light-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        /* Références Section */
+        .references-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .reference-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .reference-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .reference-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        .reference-card a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile {
+                flex-direction: column;
+                margin-bottom: 2rem;
+            }
+
+            .profile-img {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header avec photo de profil -->
+    <header>
+        <div class="container header-content">
+            <div class="profile">
+                <img src="js2.jpeg" alt="Jonathan TUMUSIFU MUNGO" class="profile-img" id="profile-pic">
+                <div class="profile-info">
+                    <h1>Jonathan TUMUSIFU MUNGO</h1>
+                    <h2>Formateur-Consultant en Informatique, Spécialiste Excel et Support IT</h2>
+                    <he>Étudiant en Sciences et Technologies / Sciences Informatiques IT à l'Université Catholique du Rwanda</he>
+                    <div class="contact-info">
+                        <a href="https://wa.me/250733656285" class="whatsapp-link" target="_blank">
+                            +250 733 656 285 (WhatsApp)
+                        </a>
+                        <a href="tel:+250793881000">+250 793 881 000</a>
+                        <a href="mailto:jonathantumsifu@gmail.com">jonathantumsifu@gmail.com</a>
+                        <p>Ville de Goma, Q. Kyeshero, Av. Lusaka en République Démocratique du Congo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#references">Références</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section Profil -->
+    <section id="profil">
+        <div class="container">
+            <div class="section-title">
+                <h2>Profil Professionnel</h2>
+            </div>
+            <div class="profil-content">
+                <p>Formateur expérimenté en informatique avec plus de 15 ans d'expérience, spécialisé dans les formations Excel avancé et le support technique informatique. Expertise dans l'automatisation des processus, la gestion de parc informatique et le renforcement des capacités techniques des équipes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Formation -->
+    <section id="formation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Études & Formations</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Université Catholique du Rwanda</h3>
+                        <div class="date">2023 - Présent</div>
+                        <p>Faculté des Sciences et Technologies, Département des Sciences Informatiques</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Institut Supérieur Pédagogique de GOMA (ISP/Goma)</h3>
+                        <div class="date">2011 - 2013</div>
+                        <p>Section Math – Physique</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>UNIGOM</h3>
+                        <div class="date">2009 - 2011</div>
+                        <p>Faculté de Biologie Médicale</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Institut KYESHERO</h3>
+                        <div class="date">2002 - 2009</div>
+                        <p>Diplôme d'État en Pédagogie Générale</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Expérience -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Expériences Professionnelles</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Formateur Principal en Informatique & Technicien IT</h3>
+                        <div class="date">2010 - Janvier 2021</div>
+                        <p>Cyber Café DE LA PAIX, Goma</p>
+                        <ul>
+                            <li>Formations animées: Excel avancé pour la gestion de projets et suivi-évaluation (2024)</li>
+                            <li>Atelier "Automatisation des rapports mensuels" pour l'association (2023)</li>
+                            <li>Installation, configuration et maintenance du parc informatique</li>
+                            <li>Gestion du réseau local (LAN) et connexion internet</li>
+                            <li>Support technique aux utilisateurs (helpdesk)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Professeur de Mathématiques, Physique et Informatique</h3>
+                        <div class="date">2012 - 2014</div>
+                        <p>Groupe Scolaire MONT DES OLIVIERS</p>
+                        <ul>
+                            <li>Enseignement de l'informatique et gestion de la salle informatique</li>
+                            <li>Maintenance des équipements pédagogiques</li>
+                            <li>Formation des enseignants aux outils numériques</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Compétences -->
+    <section id="competences">
+        <div class="container">
+            <div class="section-title">
+                <h2>Compétences Techniques</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Excel Avancé</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Tableaux croisés dynamiques</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Power Query</span>
+                            <span>55%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Formules complexes</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>VBA</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Support IT</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Maintenance hardware/software</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Support utilisateur</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Gestion de parc informatique</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Réseaux & Sécurité</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Configuration LAN/WAN</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Wi-Fi, pare-feu</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Sécurisation des données</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Références -->
+    <section id="references">
+        <div class="container">
+            <div class="section-title">
+                <h2>Références</h2>
+            </div>
+            <div class="references-container">
+                <div class="reference-card">
+                    <h3>Reverend Pasteur AMINI</h3>
+                    <p>Responsable CEPAC SAYUNI/YUDEA</p>
+                    <a href="tel:0852105033">0852105033</a>
+                </div>
+                <div class="reference-card">
+                    <h3>Noé KAMBALE</h3>
+                    <p>Préfet des études</p>
+                    <a href="tel:+243859428498">+243 859428498</a>
+                </div>
+                <div class="reference-card">
+                    <h3>Ir. BUREGEYA KARABARANGA Joseph</h3>
+                    <p>Responsable Cyber Café DE LA PAIX</p>
+                    <a href="tel:+24399021898">+243 99021898</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Jonathan TUMUSIFU MUNGO - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fonction pour charger une photo de profil
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation simple pour les barres de compétences
+            const skillBars = document.querySelectorAll('.skill-level');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+            
+            // Navigation fluide
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
